@@ -1,0 +1,198 @@
+
+/* MODAL DE PAGAMENTO */
+
+#modalPagamento .modal-conteudo {
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* RESUMO DA COMANDA */
+
+.resumo-pagamento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.resumo-pagamento div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    background: #f4f6f9;
+    border-radius: 10px;
+}
+
+.resumo-pagamento span {
+    font-size: 13px;
+    color: #687386;
+}
+
+.resumo-pagamento strong {
+    font-size: 17px;
+    color: #172b4d;
+}
+
+/* FORMULÁRIO */
+
+.formulario-pagamento,
+.historico-pagamentos {
+    margin-top: 25px;
+}
+
+.formulario-pagamento h3,
+.historico-pagamentos h3 {
+    margin-bottom: 15px;
+    color: #172b4d;
+}
+
+#formPagamento {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#formPagamento .campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+#formPagamento label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#formPagamento input,
+#formPagamento select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    outline: none;
+}
+
+#formPagamento input:focus,
+#formPagamento select:focus {
+    border-color: #2563eb;
+}
+
+.btn-registrar-pagamento {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* HISTÓRICO */
+
+#listaPagamentos {
+    padding: 15px;
+    background: #f4f6f9;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* BOTÕES DE AÇÃO */
+
+.acoes-pagamento {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.acoes-pagamento button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#btnFinalizarPagamento {
+    background: #16a34a;
+    color: white;
+}
+
+#btnFecharPendente {
+    background: #e9edf3;
+    color: #263449;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 550px) {
+    .resumo-pagamento {
+        grid-template-columns: 1fr;
+    }
+
+    .resumo-pagamento div {
+        padding: 12px;
+    }
+
+    .acoes-pagamento {
+        flex-direction: column;
+    }
+}
+
+
+/* STATUS DAS COMANDAS */
+
+.status-aberta,
+.status-fechada,
+.status-cancelada,
+.status-pagamento-pendente,
+.status-pagamento-parcial {
+    display: inline-block;
+    max-width: 100%;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+}
+
+/* COMANDA ABERTA */
+
+.status-aberta {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* COMANDA FECHADA E PAGA */
+
+.status-fechada {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* COMANDA CANCELADA */
+
+.status-cancelada {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* COMANDA COM SALDO PENDENTE */
+
+.status-pagamento-pendente {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* COMANDA COM PAGAMENTO PARCIAL */
+
+.status-pagamento-parcial {
+    background: #e0e7ff;
+    color: #3730a3;
+}

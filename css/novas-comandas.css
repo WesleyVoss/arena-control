@@ -1,0 +1,115 @@
+/* MODAL DE NOVA COMANDA */
+
+.modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background-color: rgba(15, 23, 42, 0.6);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal.ativo {
+    display: flex;
+}
+
+.modal-conteudo {
+    background-color: #FFFFFF;
+
+    width: 100%;
+    max-width: 450px;
+
+    padding: 25px;
+    border-radius: 14px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.modal-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 15px;
+}
+
+.modal-cabecalho h2 {
+    font-size: 21px;
+}
+
+.modal-cabecalho button {
+    background: none;
+    border: none;
+
+    font-size: 20px;
+    color: #64748B;
+
+    cursor: pointer;
+}
+
+.modal-conteudo > p {
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+#formComanda {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#formComanda label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#nomeCliente {
+    padding: 13px;
+
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+
+    outline: none;
+    font-size: 14px;
+}
+
+#nomeCliente:focus {
+    border-color: #2563EB;
+}
+
+.modal-botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.modal-botoes button {
+    padding: 11px 15px;
+    border-radius: 8px;
+
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#cancelarModal {
+    background-color: #E2E8F0;
+    color: #334155;
+}
+
+.modal-botoes button[type="submit"] {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.modal-botoes button:hover {
+    opacity: 0.85;
+}
