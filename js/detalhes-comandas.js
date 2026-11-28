@@ -10,6 +10,10 @@ const fecharDetalhes = document.getElementById("fecharDetalhes");
 
 const produtoSelecionado = document.getElementById("produtoSelecionado");
 
+const buscaProduto = document.getElementById("buscaProduto");
+
+const listaSugestoesProdutos = document.getElementById("listaSugestoesProdutos");
+
 const quantidadeProduto = document.getElementById("quantidadeProduto");
 
 const formAdicionarItem = document.getElementById("formAdicionarItem");
@@ -36,34 +40,83 @@ function formatarMoeda(valor) {
 // ATUALIZAR PRODUTOS NO SELECT
 // ==========================================
 
+
+
 function atualizarSelectProdutos() {
 
-    produtoSelecionado.replaceChildren();
+    // Limpa as sugestões anteriores
+    listaSugestoesProdutos.replaceChildren();
 
-    const opcaoInicial = document.createElement("option");
-    opcaoInicial.value = "";
-    opcaoInicial.textContent = "Selecione um produto";
+    // Remove qualquer seleção anterior ao pesquisar novamente
+    produtoSelecionado.value = "";
 
-    produtoSelecionado.appendChild(opcaoInicial);
+    const termoBusca = buscaProduto.value.trim().toLowerCase();
 
-    produtos
-        .filter(produto => produto.ativo)
-        .forEach(produto => {
+    // Não mostra sugestões se o campo estiver vazio
+    if (!termoBusca) {
+        listaSugestoesProdutos.style.display = "none";
+        return;
+    }
 
-            const opcao = document.createElement("option");
+    // Filtra produtos ativos pelo nome
+    const produtosFiltrados = produtos.filter(produto =>
+        produto.ativo &&
+        produto.nome.toLowerCase().includes(termoBusca)
+    );
 
-            opcao.value = produto.id;
+    // Se não encontrar produtos
+    if (produtosFiltrados.length === 0) {
 
-            opcao.textContent =
-                `${produto.nome} - ${formatarMoeda(produto.preco)}`;
+        const mensagem = document.createElement("div");
 
-            produtoSelecionado.appendChild(opcao);
+        mensagem.classList.add("mensagem-produto-nao-encontrado");
+        mensagem.textContent = "Nenhum produto encontrado.";
+
+        listaSugestoesProdutos.appendChild(mensagem);
+
+        listaSugestoesProdutos.style.display = "block";
+
+        return;
+    }
+
+    // Cria uma sugestão para cada produto encontrado
+    produtosFiltrados.forEach(produto => {
+
+        const sugestao = document.createElement("button");
+
+        sugestao.type = "button";
+        sugestao.classList.add("sugestao-produto");
+
+        const nome = document.createElement("span");
+        nome.textContent = produto.nome;
+
+        const preco = document.createElement("span");
+        preco.textContent = formatarMoeda(produto.preco);
+
+        sugestao.append(nome, preco);
+
+        // Seleciona o produto ao clicar
+        sugestao.addEventListener("click", () => {
+
+            produtoSelecionado.value = produto.id;
+            buscaProduto.value = produto.nome;
+
+            listaSugestoesProdutos.replaceChildren();
+            listaSugestoesProdutos.style.display = "none";
 
         });
+
+        listaSugestoesProdutos.appendChild(sugestao);
+
+    });
+
+    listaSugestoesProdutos.style.display = "block";
 
 }
 
 atualizarSelectProdutos();
+
+buscaProduto.addEventListener("input", atualizarSelectProdutos);
 
 // ==========================================
 // ABRIR COMANDA AO CLICAR NA TABELA
@@ -72,6 +125,8 @@ atualizarSelectProdutos();
 
 // Localiza a tabela da página Comandas
 const listaComandasPagina = document.getElementById("listaComandasPagina");
+
+const listaComandasFinalizadas = document.getElementById("listaComandasFinalizadas");
 
 // Função para abrir os detalhes de uma comanda
 function abrirDetalhesComanda(evento) {
@@ -129,7 +184,7 @@ listaComandas.addEventListener("click", abrirDetalhesComanda);
 
 listaComandasPagina.addEventListener("click", abrirDetalhesComanda);
 
-
+listaComandasFinalizadas.addEventListener("click", abrirDetalhesComanda);
 
 // ==========================================
 // EXIBIR ITENS DA COMANDA

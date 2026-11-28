@@ -195,6 +195,7 @@
             </section>
 
             <!-- PÁGINA DE COMANDAS -->
+
             <section id="comandas" class="pagina">
 
                 <div class="cabecalho-pagina">
@@ -209,33 +210,110 @@
                     </button>
                 </div>
 
-                <div class="card-produtos">
 
-                    <div class="cabecalho-card-produtos">
-                        <h3>Comandas abertas</h3>
-                        <span>0 comandas</span>
+                <!-- PESQUISA E FILTROS -->
+
+                <div class="filtros-comandas">
+
+                    <div class="campo-busca-comanda">
+                        <i class="bi bi-search"></i>
+                        <input type="search" id="buscaComanda" placeholder="Buscar pelo nome do cliente...">
                     </div>
 
-                    <div class="tabela-container">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Comanda</th>
-                                    <th>Cliente</th>
-                                    <th>Horário</th>
-                                    <th>Valor</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
+                    <div class="campo-filtro-status">
+                        <select id="filtroStatus">
+                            <option value="todos">Todos os status</option>
+                            <option value="aberta">Aberta</option>
+                            <option value="fechada">Fechada</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </div>
 
-                            <tbody id="listaComandasPagina">
-                            </tbody>
-                        </table>
+                </div>
+
+
+                <!-- ABAS DE COMANDAS -->
+
+                <div class="abas-comandas">
+
+                    <button class="aba-comanda ativa" id="btnAbaAndamento">
+                        <i class="bi bi-receipt"></i>
+                        Em andamento
+                        <span id="totalComandasAbertas">0</span>
+                    </button>
+
+                    <button class="aba-comanda" id="btnAbaFinalizadas">
+                        <i class="bi bi-check2-circle"></i>
+                        Finalizadas
+                        <span id="totalComandasFinalizadas">0</span>
+                    </button>
+
+                </div>
+
+                <!-- ABA EM ANDAMENTO -->
+
+                <div id="abaAndamento" class="conteudo-aba-comandas ativa">
+
+                    <div class="card-produtos">
+
+                        <div class="cabecalho-card-produtos">
+                            <h3>Comandas abertas</h3>
+                            <span id="contadorAbertas">0 comandas</span>
+                        </div>
+
+                        <div class="tabela-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Comanda</th>
+                                        <th>Cliente</th>
+                                        <th>Horário</th>
+                                        <th>Valor</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="listaComandasPagina"></tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ABA FINALIZADAS -->
+
+                <div id="abaFinalizadas" class="conteudo-aba-comandas">
+
+                    <div class="card-produtos">
+
+                        <div class="cabecalho-card-produtos">
+                            <h3>Comandas finalizadas</h3>
+                            <span id="contadorFinalizadas">0 comandas</span>
+                        </div>
+
+                        <div class="tabela-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Comanda</th>
+                                        <th>Cliente</th>
+                                        <th>Horário</th>
+                                        <th>Valor</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="listaComandasFinalizadas"></tbody>
+                            </table>
+                        </div>
+
                     </div>
 
                 </div>
 
             </section>
+
 
             <!-- SEÇÃO DE PRODUTOS -->
 
@@ -412,18 +490,31 @@
 
                             <div class="campos-produto">
 
-                                <div>
-                                    <label for="produtoSelecionado">Produto</label>
+                                <div class="campo-selecao-produto">
 
-                                    <select id="produtoSelecionado" required>
-                                        <option value="">Selecione um produto</option>
-                                    </select>
+                                    <label for="buscaProduto">Produto</label>
+
+                                    <div class="campo-busca-produto">
+                                        <i class="bi bi-search"></i>
+
+                                        <input type="search" id="buscaProduto" placeholder="Digite o nome do produto..."
+                                            autocomplete="off">
+                                    </div>
+
+                                    <!-- Guarda o ID do produto selecionado -->
+                                    <input type="hidden" id="produtoSelecionado">
+
+                                    <!-- Lista de sugestões da pesquisa -->
+                                    <div id="listaSugestoesProdutos" class="lista-sugestoes-produtos"></div>
+
                                 </div>
+
 
                                 <div>
                                     <label for="quantidadeProduto">Quantidade</label>
 
-                                    <input type="number" id="quantidadeProduto" min="1" value="1" required>
+                                    <input type="number" id="quantidadeProduto" min="1" step="1" inputmode="numeric"
+                                        value="1" required>
                                 </div>
 
                             </div>
@@ -573,8 +664,8 @@
                             Valor recebido
                         </label>
 
-                        <input type="number" id="valorPagamento" min="0.01" step="0.01" placeholder="Ex: 50.00"
-                            required>
+                        <input type="number" id="valorPagamento" min="0.01" step="0.01" inputmode="decimal"
+                            placeholder="Ex: 50.00" required>
 
                     </div>
 

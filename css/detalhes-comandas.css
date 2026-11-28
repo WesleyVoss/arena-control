@@ -334,3 +334,122 @@
     }
 
 }
+
+
+/* =====================================
+   PESQUISA DE PRODUTOS NA COMANDA
+===================================== */
+
+.campos-produto {
+    grid-template-columns: minmax(0, 1fr) 120px;
+    align-items: end;
+}
+
+.campos-produto>div {
+    min-width: 0;
+}
+
+.campo-busca-produto {
+    display: flex;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    background: #FFFFFF;
+    transition: 0.2s ease;
+}
+
+.campo-busca-produto:focus-within {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.campo-busca-produto i {
+    color: #94A3B8;
+    flex-shrink: 0;
+}
+
+.campo-busca-produto input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+.campo-busca-produto input:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.campo-selecao-produto select {
+    margin-top: 8px;
+}
+
+
+/* =====================================
+   SUGESTÕES DE PRODUTOS
+===================================== */
+
+.campo-selecao-produto {
+    position: relative;
+}
+
+.lista-sugestoes-produtos {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 190px;
+    overflow-y: auto;
+    z-index: 100;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.10);
+}
+
+.sugestao-produto {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #334155;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.sugestao-produto:last-child {
+    border-bottom: none;
+}
+
+.sugestao-produto:hover {
+    background: #EFF6FF;
+    color: #2563EB;
+}
+
+.sugestao-produto span:last-child {
+    color: #64748B;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.mensagem-produto-nao-encontrado {
+    padding: 12px;
+    color: #64748B;
+    font-size: 13px;
+}

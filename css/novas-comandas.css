@@ -113,3 +113,180 @@
 .modal-botoes button:hover {
     opacity: 0.85;
 }
+
+
+/* =====================================
+   ABAS DE COMANDAS
+===================================== */
+
+.abas-comandas {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 25px 0 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.aba-comanda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 18px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.aba-comanda:hover {
+    color: #2563eb;
+}
+
+.aba-comanda.ativa {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+}
+
+.aba-comanda span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 23px;
+    height: 23px;
+    padding: 0 6px;
+    border-radius: 20px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 11px;
+}
+
+.aba-comanda.ativa span {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* CONTEÚDO DAS ABAS */
+
+.conteudo-aba-comandas {
+    display: none;
+}
+
+.conteudo-aba-comandas.ativa {
+    display: block;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 550px) {
+
+    .abas-comandas {
+        gap: 0;
+    }
+
+    .aba-comanda {
+        flex: 1;
+        padding: 12px 6px;
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .aba-comanda i {
+        font-size: 14px;
+    }
+
+}
+
+
+/* =====================================
+   PESQUISA E FILTROS DE COMANDAS
+===================================== */
+
+.filtros-comandas {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0 20px;
+}
+
+.campo-busca-comanda {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    padding: 0 15px;
+    height: 46px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
+
+.campo-busca-comanda i {
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+.campo-busca-comanda input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #334155;
+    font-size: 14px;
+}
+
+.campo-busca-comanda input::placeholder {
+    color: #94a3b8;
+}
+
+.campo-busca-comanda:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.campo-filtro-status {
+    width: 200px;
+    flex-shrink: 0;
+}
+
+.campo-filtro-status select {
+    width: 100%;
+    height: 46px;
+    padding: 0 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.campo-filtro-status select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 550px) {
+
+    .filtros-comandas {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .campo-filtro-status {
+        width: 100%;
+    }
+
+}
