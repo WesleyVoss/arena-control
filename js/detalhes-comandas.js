@@ -133,6 +133,8 @@ const listaComandasPagina = document.getElementById("listaComandasPagina");
 
 const listaComandasFinalizadas = document.getElementById("listaComandasFinalizadas");
 
+const listaComandasPendentes = document.getElementById("listaComandasPendentes");
+
 // Função para abrir os detalhes de uma comanda
 function abrirDetalhesComanda(evento) {
 
@@ -190,6 +192,8 @@ listaComandas.addEventListener("click", abrirDetalhesComanda);
 listaComandasPagina.addEventListener("click", abrirDetalhesComanda);
 
 listaComandasFinalizadas.addEventListener("click", abrirDetalhesComanda);
+
+listaComandasPendentes.addEventListener("click", abrirDetalhesComanda);
 
 // ==========================================
 // EXIBIR ITENS DA COMANDA
@@ -335,14 +339,37 @@ function renderizarItensComanda() {
         0
     );
 
+    // Atualiza o saldo pendente
+    const valorPago = comandaAtual.valorPago ?? 0;
+
+    comandaAtual.saldoPendente = Math.max(
+        0,
+        Math.round((comandaAtual.valor - valorPago) * 100) / 100
+    );
+
+    // Atualiza o status financeiro
+    if (valorPago > 0 && comandaAtual.saldoPendente === 0) {
+
+        comandaAtual.statusPagamento = "pago";
+
+    } else if (valorPago > 0) {
+
+        comandaAtual.statusPagamento = "parcial";
+
+    } else {
+
+        comandaAtual.statusPagamento = "pendente";
+
+    }
+
     // Salva as alterações das comandas
     salvarDados("arena_comandas", comandas);
 
     document.getElementById("totalComanda").textContent =
         formatarMoeda(comandaAtual.valor);
 
-
-    // Atualiza o valor exibido no Dashboard
+    // Atualiza a lista de comandas e o Dashboard
+    renderizarComandas();
 
 }
 

@@ -338,7 +338,8 @@ thead {
     background-color: #F8FAFC;
 }
 
-th, td {
+th,
+td {
     padding: 16px;
     border-bottom: 1px solid #E2E8F0;
     font-size: 13px;
@@ -369,6 +370,7 @@ td {
     font-size: 12px;
     font-weight: 600;
 }
+
 .status-aberta {
     background-color: #DBEAFE;
     color: #1D4ED8;
@@ -429,7 +431,9 @@ td {
 
 /* Indica que as comandas são clicáveis */
 #listaComandas tr,
-#listaComandasPagina tr {
+#listaComandasPagina tr,
+#listaComandasPendentes tr,
+#listaComandasFinalizadas tr {
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
@@ -446,4 +450,163 @@ td {
     max-height: 350px;
     overflow-y: auto;
     overflow-x: auto;
+}
+
+/* ==========================================
+   INDICADORES FINANCEIROS DAS COMANDAS
+========================================== */
+
+/* Valor já recebido */
+.valor-pago {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+/* Saldo que ainda falta receber */
+.saldo-pendente {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+/* Saldo totalmente quitado */
+.saldo-quitado {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+
+
+/* ==========================================
+   CONFIGURAÇÕES
+========================================== */
+
+.card-configuracoes {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.cabecalho-configuracoes {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.icone-configuracoes {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EFF6FF;
+    color: #2563EB;
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.cabecalho-configuracoes h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    color: #1E293B;
+}
+
+.cabecalho-configuracoes p {
+    margin: 0;
+    color: #64748B;
+    font-size: 13px;
+}
+
+.conteudo-configuracoes {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-configuracao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.item-configuracao:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-configuracao {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.icone-acao-configuracao {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F1F5F9;
+    color: #475569;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.info-configuracao h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: #1E293B;
+}
+
+.info-configuracao p {
+    margin: 0;
+    max-width: 500px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #64748B;
+}
+
+.item-configuracao button {
+    flex-shrink: 0;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.item-configuracao button:hover {
+    background: #1D4ED8;
+}
+
+/* ==========================================
+   OPÇÕES INDISPONÍVEIS DO MENU
+========================================== */
+
+.link-menu.indisponivel {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.link-menu.indisponivel:hover {
+    background: transparent;
+    color: inherit;
+}
+
+.aviso-em-breve {
+    margin-left: auto;
+    font-size: 10px;
+    color: #94A3B8;
+    white-space: nowrap;
 }

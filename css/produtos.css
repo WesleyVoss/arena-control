@@ -234,3 +234,21 @@
     height: auto;
     overflow-y: visible;
 }
+
+.card-produtos .tabela-container {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.card-produtos .tabela-container table {
+    width: 100%;
+    min-width: 550px;
+}
+
+#listaProdutos {
+    width: 100%;
+}
+
+#listaProdutos tr {
+    width: 100%;
+}

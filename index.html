@@ -51,14 +51,21 @@
                     <span>Produtos</span>
                 </a>
 
-                <a href="#" class="link-menu">
+                <a href="#" class="link-menu indisponivel" aria-disabled="true">
                     <i class="bi bi-clock-history"></i>
                     <span>Histórico</span>
+                    <small class="aviso-em-breve">Em breve</small>
                 </a>
 
-                <a href="#" class="link-menu">
+                <a href="#" class="link-menu indisponivel" aria-disabled="true">
                     <i class="bi bi-graph-up"></i>
                     <span>Relatórios</span>
+                    <small class="aviso-em-breve">Em breve</small>
+                </a>
+
+                <a href="#" class="link-menu" data-pagina="configuracoes">
+                    <i class="bi bi-gear"></i>
+                    <span>Configurações</span>
                 </a>
 
             </nav>
@@ -174,6 +181,8 @@
                                     <th>Cliente</th>
                                     <th>Horário</th>
                                     <th>Valor</th>
+                                    <th>Valor pago</th>
+                                    <th>Saldo pendente</th>
                                     <th>Status</th>
                                 </tr>
                             </thead>
@@ -235,6 +244,12 @@
                         <span id="totalComandasAbertas">0</span>
                     </button>
 
+                    <button class="aba-comanda" id="btnAbaPendentes">
+                        <i class="bi bi-clock-history"></i>
+                        Pendentes
+                        <span id="totalComandasPendentes">0</span>
+                    </button>
+
                     <button class="aba-comanda" id="btnAbaFinalizadas">
                         <i class="bi bi-check2-circle"></i>
                         Finalizadas
@@ -243,18 +258,19 @@
 
                 </div>
 
-                <!-- ABA EM ANDAMENTO -->
 
+                <!-- ABA EM ANDAMENTO -->
                 <div id="abaAndamento" class="conteudo-aba-comandas ativa">
 
                     <div class="card-produtos">
 
                         <div class="cabecalho-card-produtos">
-                            <h3>Comandas abertas</h3>
+                            <h3>Comandas em andamento</h3>
                             <span id="contadorAbertas">0 comandas</span>
                         </div>
 
                         <div class="tabela-container">
+
                             <table>
                                 <thead>
                                     <tr>
@@ -262,11 +278,50 @@
                                         <th>Cliente</th>
                                         <th>Horário</th>
                                         <th>Valor</th>
+                                        <th>Valor pago</th>
+                                        <th>Saldo pendente</th>
                                         <th>Status</th>
                                     </tr>
                                 </thead>
 
                                 <tbody id="listaComandasPagina"></tbody>
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ABA PENDENTES -->
+
+                <div id="abaPendentes" class="conteudo-aba-comandas">
+
+                    <div class="card-produtos">
+
+                        <div class="cabecalho-card-produtos">
+                            <h3>Comandas pendentes</h3>
+                            <span id="contadorPendentes">0 comandas</span>
+                        </div>
+
+                        <div class="tabela-container">
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>Comanda</th>
+                                        <th>Cliente</th>
+                                        <th>Horário</th>
+                                        <th>Valor</th>
+                                        <th>Valor pago</th>
+                                        <th>Saldo pendente</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="listaComandasPendentes"></tbody>
+
                             </table>
                         </div>
 
@@ -287,12 +342,15 @@
 
                         <div class="tabela-container">
                             <table>
+
                                 <thead>
                                     <tr>
                                         <th>Comanda</th>
                                         <th>Cliente</th>
                                         <th>Horário</th>
                                         <th>Valor</th>
+                                        <th>Valor pago</th>
+                                        <th>Saldo pendente</th>
                                         <th>Status</th>
                                     </tr>
                                 </thead>
@@ -348,6 +406,81 @@
                 </div>
 
             </section>
+
+
+            <!-- SEÇÃO DE CONFIGURAÇÕES -->
+            <section id="configuracoes" class="pagina">
+
+                <div class="card-configuracoes">
+
+                    <div class="cabecalho-configuracoes">
+                        <div class="icone-configuracoes">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <div>
+                            <h3>Backup e segurança</h3>
+                            <p>Proteja e gerencie os dados do seu sistema.</p>
+                        </div>
+                    </div>
+
+                    <div class="conteudo-configuracoes">
+
+                        <div class="item-configuracao">
+
+                            <div class="info-configuracao">
+                                <div class="icone-acao-configuracao">
+                                    <i class="bi bi-download"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Exportar backup</h4>
+                                    <p>
+                                        Baixe uma cópia de segurança das comandas,
+                                        produtos e pagamentos registrados.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button type="button" id="btnExportarBackup">
+                                <i class="bi bi-download"></i>
+                                Exportar backup
+                            </button>
+
+                        </div>
+
+                        <div class="item-configuracao">
+
+                            <div class="info-configuracao">
+                                <div class="icone-acao-configuracao">
+                                    <i class="bi bi-upload"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Restaurar backup</h4>
+                                    <p>
+                                        Recupere seus dados utilizando um arquivo
+                                        de backup salvo anteriormente.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button type="button" id="btnImportarBackup">
+                                <i class="bi bi-upload"></i>
+                                Restaurar backup
+                            </button>
+
+                            <input type="file" id="arquivoBackup" accept=".json,application/json" hidden>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
 
 
             <!-- MODAL NOVO PRODUTO -->
@@ -712,6 +845,7 @@
     <script src="js/form-comandas.js"></script>
     <script src="js/produtos.js"></script>
     <script src="js/detalhes-comandas.js"></script>
+    <script src="js/backup.js"></script>
 
 </body>
 

@@ -81,30 +81,7 @@ function atualizarDashboard() {
 // COMANDAS FICTÍCIAS
 // ==========================================
 
-let comandas = carregarDados("arena_comandas", [
-    {
-        numero: 1,
-        cliente: "João Silva",
-        horario: "19:30",
-        valor: 51.00,
-        status: "aberta"
-    },
-    {
-        numero: 2,
-        cliente: "Carlos Souza",
-        horario: "19:45",
-        valor: 32.00,
-        status: "aberta"
-    },
-    {
-        numero: 3,
-        cliente: "Pedro Santos",
-        horario: "20:00",
-        valor: 75.00,
-        status: "aberta"
-    }
-]);
-
+let comandas = carregarDados("arena_comandas", []);
 
 // ==========================================
 // EXIBIR COMANDAS
@@ -119,13 +96,16 @@ function renderizarComandas() {
     // Localiza as tabelas
     const listaComandasDashboard = document.getElementById("listaComandas");
     const listaComandasPagina = document.getElementById("listaComandasPagina");
+    const listaComandasPendentes = document.getElementById("listaComandasPendentes");
     const listaComandasFinalizadas = document.getElementById("listaComandasFinalizadas");
 
     // Localiza os contadores
     const totalComandasAbertas = document.getElementById("totalComandasAbertas");
+    const totalComandasPendentes = document.getElementById("totalComandasPendentes");
     const totalComandasFinalizadas = document.getElementById("totalComandasFinalizadas");
 
     const contadorAbertas = document.getElementById("contadorAbertas");
+    const contadorPendentes = document.getElementById("contadorPendentes");
     const contadorFinalizadas = document.getElementById("contadorFinalizadas");
 
 
@@ -143,9 +123,22 @@ function renderizarComandas() {
         comanda => comanda.status === "aberta"
     );
 
+    // Todas as comandas pendentes
+    const todasPendentes = comandas.filter(comanda =>
+        comanda.status === "fechada" &&
+        (
+            comanda.statusPagamento === "pendente" ||
+            comanda.statusPagamento === "parcial"
+        )
+    );
+
     // Todas as comandas finalizadas
-    const todasFinalizadas = comandas.filter(
-        comanda => comanda.status === "fechada" || comanda.status === "cancelada"
+    const todasFinalizadas = comandas.filter(comanda =>
+        comanda.status === "cancelada" ||
+        (
+            comanda.status === "fechada" &&
+            comanda.statusPagamento === "pago"
+        )
     );
 
     // Aplica pesquisa e filtro nas abertas
@@ -158,6 +151,21 @@ function renderizarComandas() {
         const statusCorresponde =
             statusSelecionado === "todos" ||
             statusSelecionado === "aberta";
+
+        return nomeCorresponde && statusCorresponde;
+
+    });
+
+    // Aplica pesquisa e filtro nas pendentes
+    const comandasPendentes = todasPendentes.filter(comanda => {
+
+        const nomeCorresponde = comanda.cliente
+            .toLowerCase()
+            .includes(termoBusca);
+
+        const statusCorresponde =
+            statusSelecionado === "todos" ||
+            statusSelecionado === "fechada";
 
         return nomeCorresponde && statusCorresponde;
 
@@ -182,6 +190,7 @@ function renderizarComandas() {
     // Limpa as tabelas
     listaComandasDashboard.replaceChildren();
     listaComandasPagina.replaceChildren();
+    listaComandasPendentes.replaceChildren();
     listaComandasFinalizadas.replaceChildren();
 
     // Cria uma linha de comanda
@@ -207,6 +216,30 @@ function renderizarComandas() {
         // Valor
         const colunaValor = document.createElement("td");
         colunaValor.textContent = (comanda.valor ?? 0).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+        // Valor pago
+        const colunaValorPago = document.createElement("td");
+
+        colunaValorPago.classList.add("valor-pago");
+
+        colunaValorPago.textContent = (comanda.valorPago ?? 0).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+        // Saldo pendente
+        const colunaSaldoPendente = document.createElement("td");
+
+        colunaSaldoPendente.classList.add(
+            (comanda.saldoPendente ?? 0) > 0
+                ? "saldo-pendente"
+                : "saldo-quitado"
+        );
+
+        colunaSaldoPendente.textContent = (comanda.saldoPendente ?? 0).toLocaleString("pt-BR", {
             style: "currency",
             currency: "BRL"
         });
@@ -251,6 +284,8 @@ function renderizarComandas() {
             colunaCliente,
             colunaHorario,
             colunaValor,
+            colunaValorPago,
+            colunaSaldoPendente,
             colunaStatus
         );
 
@@ -271,6 +306,13 @@ function renderizarComandas() {
         );
     });
 
+    // Aba pendentes: fechadas com pagamento pendente ou parcial
+    comandasPendentes.forEach(comanda => {
+        listaComandasPendentes.appendChild(
+            criarLinhaComanda(comanda)
+        );
+    });
+
     // Aba finalizadas: fechadas e canceladas
     comandasFinalizadas.forEach(comanda => {
         listaComandasFinalizadas.appendChild(
@@ -280,11 +322,15 @@ function renderizarComandas() {
 
     // Atualiza os contadores das abas
     totalComandasAbertas.textContent = todasAbertas.length;
+    totalComandasPendentes.textContent = todasPendentes.length;
     totalComandasFinalizadas.textContent = todasFinalizadas.length;
 
     // Atualiza os contadores das tabelas filtradas
     contadorAbertas.textContent =
         `${comandasAbertas.length} comandas`;
+
+    contadorPendentes.textContent =
+        `${comandasPendentes.length} comandas`;
 
     contadorFinalizadas.textContent =
         `${comandasFinalizadas.length} comandas`;
@@ -294,17 +340,28 @@ function renderizarComandas() {
 
         const linhaVazia = document.createElement("tr");
         linhaVazia.innerHTML = `
-            <td colspan="5">Nenhuma comanda em andamento.</td>
+            <td colspan="7">Nenhuma comanda em andamento.</td>
         `;
 
         listaComandasPagina.appendChild(linhaVazia);
+    }
+
+    if (comandasPendentes.length === 0) {
+
+        const linhaVazia = document.createElement("tr");
+
+        linhaVazia.innerHTML = `
+        <td colspan="7">Nenhuma comanda pendente.</td>
+    `;
+
+        listaComandasPendentes.appendChild(linhaVazia);
     }
 
     if (comandasFinalizadas.length === 0) {
 
         const linhaVazia = document.createElement("tr");
         linhaVazia.innerHTML = `
-            <td colspan="5">Nenhuma comanda finalizada.</td>
+            <td colspan="7">Nenhuma comanda finalizada.</td>
         `;
 
         listaComandasFinalizadas.appendChild(linhaVazia);
@@ -355,6 +412,12 @@ const informacoesPaginas = {
     produtos: {
         titulo: "Produtos",
         descricao: "Gerencie os produtos disponíveis para venda."
+    },
+
+
+    configuracoes: {
+        titulo: "Configurações",
+        descricao: "Gerencie as configurações e os backups do sistema."
     }
 
 };
@@ -401,20 +464,28 @@ linksMenu.forEach(link => {
 // ==========================================
 
 const btnAbaAndamento = document.getElementById("btnAbaAndamento");
+const btnAbaPendentes = document.getElementById("btnAbaPendentes");
 const btnAbaFinalizadas = document.getElementById("btnAbaFinalizadas");
 
 const abaAndamento = document.getElementById("abaAndamento");
+const abaPendentes = document.getElementById("abaPendentes");
 const abaFinalizadas = document.getElementById("abaFinalizadas");
 
 function trocarAbaComandas(aba) {
 
     const mostrarAndamento = aba === "andamento";
+    const mostrarPendentes = aba === "pendentes";
+    const mostrarFinalizadas = aba === "finalizadas";
 
+    // Atualiza os botões
     btnAbaAndamento.classList.toggle("ativa", mostrarAndamento);
-    btnAbaFinalizadas.classList.toggle("ativa", !mostrarAndamento);
+    btnAbaPendentes.classList.toggle("ativa", mostrarPendentes);
+    btnAbaFinalizadas.classList.toggle("ativa", mostrarFinalizadas);
 
+    // Atualiza os conteúdos
     abaAndamento.classList.toggle("ativa", mostrarAndamento);
-    abaFinalizadas.classList.toggle("ativa", !mostrarAndamento);
+    abaPendentes.classList.toggle("ativa", mostrarPendentes);
+    abaFinalizadas.classList.toggle("ativa", mostrarFinalizadas);
 
 }
 
@@ -424,4 +495,8 @@ btnAbaAndamento.addEventListener("click", () => {
 
 btnAbaFinalizadas.addEventListener("click", () => {
     trocarAbaComandas("finalizadas");
+});
+
+btnAbaPendentes.addEventListener("click", () => {
+    trocarAbaComandas("pendentes");
 });
