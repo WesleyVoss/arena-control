@@ -196,3 +196,21 @@
     background: #e0e7ff;
     color: #3730a3;
 }
+
+.btn-preencher-saldo {
+    align-self: flex-start;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    background-color: #EFF6FF;
+    color: #2563EB;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-preencher-saldo:hover {
+    background-color: #DBEAFE;
+}

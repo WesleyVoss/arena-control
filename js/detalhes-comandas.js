@@ -20,6 +20,22 @@ const formAdicionarItem = document.getElementById("formAdicionarItem");
 
 const listaItensComanda = document.getElementById("listaItensComanda");
 
+let listaProdutosVisivel = true;
+
+const btnToggleListaProdutos = document.getElementById("btnToggleListaProdutos");
+
+btnToggleListaProdutos.addEventListener("click", () => {
+
+    listaProdutosVisivel = !listaProdutosVisivel;
+
+    listaSugestoesProdutos.style.display =
+        listaProdutosVisivel ? "block" : "none";
+
+    btnToggleListaProdutos.textContent =
+        listaProdutosVisivel ? "Ocultar produtos" : "Mostrar produtos";
+
+});
+
 
 // ==========================================
 // FORMATAR VALORES EM REAIS
@@ -34,75 +50,65 @@ function formatarMoeda(valor) {
 
 }
 
-
-
 // ==========================================
 // ATUALIZAR PRODUTOS NO SELECT
 // ==========================================
 
-
-
 function atualizarSelectProdutos() {
 
-    // Limpa as sugestões anteriores
     listaSugestoesProdutos.replaceChildren();
 
-    // Remove qualquer seleção anterior ao pesquisar novamente
     produtoSelecionado.value = "";
 
     const termoBusca = buscaProduto.value.trim().toLowerCase();
 
-    // Não mostra sugestões se o campo estiver vazio
-    if (!termoBusca) {
-        listaSugestoesProdutos.style.display = "none";
-        return;
-    }
-
-    // Filtra produtos ativos pelo nome
+    // Buscar produtos ativos pelo nome
     const produtosFiltrados = produtos.filter(produto =>
         produto.ativo &&
         produto.nome.toLowerCase().includes(termoBusca)
     );
 
-    // Se não encontrar produtos
+    // Nenhum produto encontrado
     if (produtosFiltrados.length === 0) {
 
         const mensagem = document.createElement("div");
 
         mensagem.classList.add("mensagem-produto-nao-encontrado");
+
         mensagem.textContent = "Nenhum produto encontrado.";
 
         listaSugestoesProdutos.appendChild(mensagem);
 
-        listaSugestoesProdutos.style.display = "block";
+        listaSugestoesProdutos.style.display =
+            listaProdutosVisivel ? "block" : "none";
 
         return;
     }
 
-    // Cria uma sugestão para cada produto encontrado
+    // Criar lista de produtos
     produtosFiltrados.forEach(produto => {
 
         const sugestao = document.createElement("button");
 
         sugestao.type = "button";
+
         sugestao.classList.add("sugestao-produto");
 
         const nome = document.createElement("span");
+
         nome.textContent = produto.nome;
 
         const preco = document.createElement("span");
+
         preco.textContent = formatarMoeda(produto.preco);
 
         sugestao.append(nome, preco);
 
-        // Seleciona o produto ao clicar
         sugestao.addEventListener("click", () => {
 
             produtoSelecionado.value = produto.id;
-            buscaProduto.value = produto.nome;
 
-            listaSugestoesProdutos.replaceChildren();
-            listaSugestoesProdutos.style.display = "none";
+            buscaProduto.value = produto.nome;
 
         });
 
@@ -111,7 +117,6 @@ function atualizarSelectProdutos() {
     });
 
     listaSugestoesProdutos.style.display = "block";
-
 }
 
 atualizarSelectProdutos();
@@ -330,12 +335,14 @@ function renderizarItensComanda() {
         0
     );
 
+    // Salva as alterações das comandas
+    salvarDados("arena_comandas", comandas);
+
     document.getElementById("totalComanda").textContent =
         formatarMoeda(comandaAtual.valor);
 
 
     // Atualiza o valor exibido no Dashboard
-    renderizarComandas();
 
 }
 
@@ -372,7 +379,7 @@ formAdicionarItem.addEventListener("submit", (evento) => {
     }
 
     const produto = produtos.find(item =>
-        item.id === idProduto
+        item.id === idProduto && item.ativo
     );
 
     if (!produto) {
@@ -408,14 +415,19 @@ formAdicionarItem.addEventListener("submit", (evento) => {
 
     }
 
+    // Salva as comandas no navegador
+    salvarDados("arena_comandas", comandas);
 
-    // Atualiza a tela
+    // Atualiza os itens da comanda
     renderizarItensComanda();
 
     // Limpa o formulário
     formAdicionarItem.reset();
 
     quantidadeProduto.value = 1;
+
+    // Atualiza a lista de produtos
+    atualizarSelectProdutos();
 
 });
 
@@ -498,6 +510,20 @@ const saldoPagamento = document.getElementById("saldoPagamento");
 const formPagamento = document.getElementById("formPagamento");
 const formaPagamento = document.getElementById("formaPagamento");
 const valorPagamento = document.getElementById("valorPagamento");
+
+const btnPreencherSaldo = document.getElementById("btnPreencherSaldo");
+
+btnPreencherSaldo.addEventListener("click", () => {
+
+    const saldo = comandaAtual.valor - comandaAtual.valorPago;
+
+    valorPagamento.value = saldo.toFixed(2);
+
+    console.log("Elemento encontrado:", valorPagamento);
+    console.log("Valor atribuído:", valorPagamento.value);
+
+});
+
 const listaPagamentos = document.getElementById("listaPagamentos");
 
 // BOTÕES DO MODAL DE PAGAMENTO
@@ -615,11 +641,53 @@ formPagamento.addEventListener("submit", (evento) => {
         (comandaAtual.valorPago + valor) * 100
     ) / 100;
 
+    // Atualiza o saldo pendente
+    comandaAtual.saldoPendente = Math.max(
+        0,
+        Math.round((comandaAtual.valor - comandaAtual.valorPago) * 100) / 100
+    );
+
+    // Atualiza o status financeiro
+    if (comandaAtual.saldoPendente === 0) {
+        comandaAtual.statusPagamento = "pago";
+    } else if (comandaAtual.valorPago > 0) {
+        comandaAtual.statusPagamento = "parcial";
+    } else {
+        comandaAtual.statusPagamento = "pendente";
+    }
+
+    // Calcular saldo pendente
+    comandaAtual.saldoPendente = Math.max(
+        0,
+        Math.round((comandaAtual.valor - comandaAtual.valorPago) * 100) / 100
+    );
+
+    // Atualizar status financeiro
+    if (comandaAtual.saldoPendente === 0) {
+
+        comandaAtual.statusPagamento = "pago";
+
+    } else if (comandaAtual.valorPago > 0) {
+
+        comandaAtual.statusPagamento = "parcial";
+
+    } else {
+
+        comandaAtual.statusPagamento = "pendente";
+
+    }
+
+    // Salvar pagamentos e informações financeiras
+    salvarDados("arena_comandas", comandas);
+
     // Atualizar saldo e resumo
     atualizarResumoPagamento();
 
     // Atualizar histórico
     renderizarPagamentos();
+
+    // Atualizar informações das comandas
+    renderizarComandas();
 
     // Limpar formulário
     formPagamento.reset();
@@ -677,6 +745,9 @@ btnCancelarComanda.addEventListener("click", () => {
 
     // Atualiza o status
     comandaAtual.status = "cancelada";
+
+    // Salva o cancelamento no navegador
+    salvarDados("arena_comandas", comandas);
 
     // Atualiza as tabelas
     renderizarComandas();
@@ -741,6 +812,9 @@ btnFinalizarPagamento.addEventListener("click", () => {
     comandaAtual.statusPagamento = "pago";
     comandaAtual.status = "fechada";
 
+    // Salva a comanda finalizada
+    salvarDados("arena_comandas", comandas);
+
     renderizarComandas();
 
     fecharJanelaPagamento();
@@ -758,8 +832,8 @@ btnFecharPendente.addEventListener("click", () => {
     if (!comandaAtual) return;
 
     const saldo = Math.max(
-        comandaAtual.valor - comandaAtual.valorPago,
-        0
+        0,
+        Math.round((comandaAtual.valor - comandaAtual.valorPago) * 100) / 100
     );
 
     if (saldo <= 0.001) {
@@ -780,6 +854,9 @@ btnFecharPendente.addEventListener("click", () => {
 
     comandaAtual.status = "fechada";
 
+    // Salva o fechamento da comanda
+    salvarDados("arena_comandas", comandas);
+
     renderizarComandas();
 
     fecharJanelaPagamento();
@@ -799,7 +876,13 @@ btnRegistrarPagamento.addEventListener("click", () => {
     comandaAtual.pagamentos ??= [];
     comandaAtual.valorPago ??= 0;
 
-    // Atualiza os valores
+    // Atualiza o saldo pendente
+    comandaAtual.saldoPendente = Math.max(
+        0,
+        Math.round((comandaAtual.valor - comandaAtual.valorPago) * 100) / 100
+    );
+
+    // Atualiza o resumo
     atualizarResumoPagamento();
 
     // Atualiza o histórico

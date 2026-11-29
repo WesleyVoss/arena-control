@@ -322,7 +322,10 @@ body {
 
 .tabela-container {
     width: 100%;
+    max-height: 250px;
     overflow-x: auto;
+    overflow-y: auto;
+    border-radius: 8px;
 }
 
 table {
@@ -435,4 +438,12 @@ td {
 #listaComandas tr:hover,
 #listaComandasPagina tr:hover {
     background-color: #F1F5F9;
+}
+
+/* ROLAGEM DA TABELA NO DASHBOARD */
+
+#dashboard .tabela-container {
+    max-height: 350px;
+    overflow-y: auto;
+    overflow-x: auto;
 }

@@ -16,47 +16,72 @@ dataAtual.textContent = hoje.toLocaleDateString("pt-BR", {
     year: "numeric"
 });
 
-
 // ==========================================
-// DADOS FICTÍCIOS DO DASHBOARD
-// ==========================================
-
-const dashboard = {
-    comandasAbertas: 8,
-    vendasRecebidas: 850,
-    valoresPendentes: 120,
-    produtosVendidos: 42
-};
-
-
-// ==========================================
-// ATUALIZAR INDICADORES
+// ATUALIZAR INDICADORES DO DASHBOARD
 // ==========================================
 
-document.getElementById("comandasAbertas").textContent =
-    dashboard.comandasAbertas;
+function atualizarDashboard() {
 
-document.getElementById("vendasRecebidas").textContent =
-    dashboard.vendasRecebidas.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
+    const comandasValidas = comandas.filter(
+        comanda => comanda.status !== "cancelada"
+    );
 
-document.getElementById("valoresPendentes").textContent =
-    dashboard.valoresPendentes.toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
+    // Comandas abertas
+    const abertas = comandas.filter(
+        comanda => comanda.status === "aberta"
+    ).length;
 
-document.getElementById("produtosVendidos").textContent =
-    dashboard.produtosVendidos;
+    // Vendas recebidas
+    const vendas = comandasValidas.reduce(
+        (total, comanda) => total + (comanda.valorPago ?? 0),
+        0
+    );
 
+    // Valores pendentes
+    const pendentes = comandasValidas.reduce(
+        (total, comanda) => {
+            return total + Math.max(
+                (comanda.valor ?? 0) - (comanda.valorPago ?? 0),
+                0
+            );
+        },
+        0
+    );
+
+    // Produtos vendidos
+    const produtos = comandasValidas.reduce(
+        (total, comanda) => {
+            return total + (comanda.itens ?? []).reduce(
+                (soma, item) => soma + item.quantidade,
+                0
+            );
+        },
+        0
+    );
+
+    // Atualiza os indicadores na tela
+    document.getElementById("comandasAbertas").textContent = abertas;
+
+    document.getElementById("vendasRecebidas").textContent =
+        vendas.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+    document.getElementById("valoresPendentes").textContent =
+        pendentes.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+    document.getElementById("produtosVendidos").textContent = produtos;
+}
 
 // ==========================================
 // COMANDAS FICTÍCIAS
 // ==========================================
 
-const comandas = [
+let comandas = carregarDados("arena_comandas", [
     {
         numero: 1,
         cliente: "João Silva",
@@ -78,7 +103,7 @@ const comandas = [
         valor: 75.00,
         status: "aberta"
     }
-];
+]);
 
 
 // ==========================================
@@ -285,6 +310,7 @@ function renderizarComandas() {
         listaComandasFinalizadas.appendChild(linhaVazia);
     }
 
+    atualizarDashboard();
 }
 
 // ==========================================

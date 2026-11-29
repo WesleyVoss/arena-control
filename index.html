@@ -36,34 +36,30 @@
 
             <nav class="menu">
 
-                <nav class="menu">
+                <a href="#" class="link-menu ativo" data-pagina="dashboard">
+                    <i class="bi bi-grid"></i>
+                    <span>Dashboard</span>
+                </a>
 
-                    <a href="#" class="link-menu ativo" data-pagina="dashboard">
-                        <i class="bi bi-grid"></i>
-                        <span>Dashboard</span>
-                    </a>
+                <a href="#" class="link-menu" data-pagina="comandas">
+                    <i class="bi bi-receipt"></i>
+                    <span>Comandas</span>
+                </a>
 
-                    <a href="#" class="link-menu" data-pagina="comandas">
-                        <i class="bi bi-receipt"></i>
-                        <span>Comandas</span>
-                    </a>
+                <a href="#" class="link-menu" data-pagina="produtos">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Produtos</span>
+                </a>
 
-                    <a href="#" class="link-menu" data-pagina="produtos">
-                        <i class="bi bi-box-seam"></i>
-                        <span>Produtos</span>
-                    </a>
+                <a href="#" class="link-menu">
+                    <i class="bi bi-clock-history"></i>
+                    <span>Histórico</span>
+                </a>
 
-                    <a href="#" class="link-menu">
-                        <i class="bi bi-clock-history"></i>
-                        <span>Histórico</span>
-                    </a>
-
-                    <a href="#" class="link-menu">
-                        <i class="bi bi-graph-up"></i>
-                        <span>Relatórios</span>
-                    </a>
-
-                </nav>
+                <a href="#" class="link-menu">
+                    <i class="bi bi-graph-up"></i>
+                    <span>Relatórios</span>
+                </a>
 
             </nav>
 
@@ -198,16 +194,13 @@
 
             <section id="comandas" class="pagina">
 
-                <div class="cabecalho-pagina">
-                    <div>
-                        <h2>Comandas</h2>
-                        <p>Gerencie as comandas e acompanhe as vendas em andamento.</p>
-                    </div>
+                <div class="acoes-cabecalho-pagina">
 
                     <button class="btn-nova-comanda" id="btnNovaComandaPagina">
                         <i class="bi bi-plus-lg"></i>
                         Nova comanda
                     </button>
+
                 </div>
 
 
@@ -316,15 +309,8 @@
 
 
             <!-- SEÇÃO DE PRODUTOS -->
-
             <section id="produtos" class="pagina">
-
-                <div class="cabecalho-pagina">
-
-                    <div>
-                        <h2>Produtos</h2>
-                        <p>Gerencie os produtos disponíveis para venda.</p>
-                    </div>
+                <div class="acoes-cabecalho-pagina">
 
                     <button id="btnNovoProduto" class="btn-novo-produto">
                         <i class="bi bi-plus-lg"></i>
@@ -501,23 +487,27 @@
                                             autocomplete="off">
                                     </div>
 
-                                    <!-- Guarda o ID do produto selecionado -->
                                     <input type="hidden" id="produtoSelecionado">
-
-                                    <!-- Lista de sugestões da pesquisa -->
-                                    <div id="listaSugestoesProdutos" class="lista-sugestoes-produtos"></div>
 
                                 </div>
 
+                                <div class="campo-quantidade-produto">
 
-                                <div>
                                     <label for="quantidadeProduto">Quantidade</label>
 
                                     <input type="number" id="quantidadeProduto" min="1" step="1" inputmode="numeric"
                                         value="1" required>
+
                                 </div>
 
+                                <!-- LISTA DE PRODUTOS -->
+                                <div id="listaSugestoesProdutos" class="lista-sugestoes-produtos"></div>
+
                             </div>
+
+                            <button type="button" id="btnToggleListaProdutos" class="btn-toggle-produtos">
+                                Ocultar produtos
+                            </button>
 
                             <button type="submit" class="btn-adicionar">
                                 <i class="bi bi-plus-lg"></i>
@@ -667,6 +657,11 @@
                         <input type="number" id="valorPagamento" min="0.01" step="0.01" inputmode="decimal"
                             placeholder="Ex: 50.00" required>
 
+                        <button type="button" id="btnPreencherSaldo" class="btn-preencher-saldo">
+                            <i class="bi bi-cash-stack"></i>
+                            Preencher saldo total
+                        </button>
+
                     </div>
 
                     <button type="submit" class="btn-registrar-pagamento">
@@ -711,6 +706,7 @@
 
     </div>
 
+    <script src="js/armazenamento.js"></script>
     <script src="js/app.js"></script>
     <script src="js/novas-comandas.js"></script>
     <script src="js/form-comandas.js"></script>

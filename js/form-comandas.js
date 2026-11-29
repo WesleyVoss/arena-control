@@ -43,6 +43,9 @@ formComanda.addEventListener("submit", (evento) => {
     // Adiciona ao array
     comandas.push(novaComanda);
 
+    // Salva as comandas no navegador
+    salvarDados("arena_comandas", comandas);
+
     // Atualiza a tabela e os indicadores
     renderizarComandas();
 

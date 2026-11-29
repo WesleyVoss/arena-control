@@ -1,4 +1,3 @@
-
 /* CABEÇALHO DA PÁGINA */
 
 .cabecalho-pagina {
@@ -18,6 +17,15 @@
 .cabecalho-pagina p {
     color: #64748B;
     font-size: 14px;
+}
+
+.acoes-cabecalho-pagina {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    margin-top: -10px;
+    margin-bottom: 25px;
 }
 
 /* BOTÃO NOVO PRODUTO */
@@ -207,4 +215,22 @@
 .produto-inativo {
     color: #DC2626;
     font-weight: 600;
+}
+
+/* TABELA DE PRODUTOS */
+
+#produtos .tabela-container {
+    width: 100%;
+    overflow-x: visible;
+}
+
+#produtos table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+#produtos .tabela-container {
+    max-height: none;
+    height: auto;
+    overflow-y: visible;
 }

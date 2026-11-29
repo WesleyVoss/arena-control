@@ -5,12 +5,12 @@ console.log("Módulo de produtos iniciado!");
 // CATÁLOGO DE PRODUTOS
 // ==========================================
 
-let produtos = [
+let produtos = carregarDados("arena_produtos", [
     { id: 1, nome: "Água mineral", preco: 4.00, ativo: true },
     { id: 2, nome: "Refrigerante", preco: 6.00, ativo: true },
     { id: 3, nome: "Isotônico", preco: 8.00, ativo: true },
     { id: 4, nome: "Salgadinho", preco: 5.00, ativo: true }
-];
+]);
 
 // Guarda o ID do produto que está sendo editado
 let produtoEmEdicao = null;
@@ -219,6 +219,9 @@ formProduto.addEventListener("submit", (evento) => {
         alert("Produto cadastrado com sucesso!");
 
     }
+
+    // Salva o catálogo de produtos no navegador
+    salvarDados("arena_produtos", produtos);
 
     renderizarProdutos();
 
