@@ -7,8 +7,8 @@ const mensagemErro = document.getElementById("mensagemErro");
 const mostrarSenha = document.getElementById("mostrarSenha");
 
 // CREDENCIAIS DE ACESSO
-const usuarioCorreto = "wesley.vr";
-const senhaCorreta = "40028922";
+const usuarioCorreto = "Torino";
+const senhaCorreta = "Admin@007";
 
 // LÓGICA DA TELA DE LOGIN
 if (formLogin) {
