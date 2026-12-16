@@ -2,6 +2,12 @@
 <html lang="pt-BR">
 
 <head>
+    <script>
+        if (sessionStorage.getItem("quadraManagerAutenticado") !== "true") {
+            window.location.href = "login.html";
+        }
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -72,10 +78,15 @@
 
             <div class="usuario">
                 <i class="bi bi-person-circle"></i>
-                <div>
+
+                <div class="usuario-info">
                     <strong>Administrador</strong>
                     <small>Usuário do sistema</small>
                 </div>
+
+                <button id="btnSair" title="Sair do sistema">
+                    <i class="bi bi-box-arrow-right"></i>
+                </button>
             </div>
 
         </aside>
@@ -839,6 +850,7 @@
 
     </div>
 
+    <script src="js/login.js"></script>
     <script src="js/armazenamento.js"></script>
     <script src="js/app.js"></script>
     <script src="js/novas-comandas.js"></script>

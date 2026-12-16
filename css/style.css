@@ -610,3 +610,34 @@ td {
     color: #94A3B8;
     white-space: nowrap;
 }
+
+
+/* BOTÃO SAIR DO SISTEMA */
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.usuario-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+#btnSair {
+    background: transparent;
+    border: none;
+    color: #999;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+#btnSair:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ff6b6b;
+}

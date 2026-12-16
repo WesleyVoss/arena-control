@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Quadra Manager</title>
+
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <div class="login-logo">
+                <i class="bi bi-dribbble"></i>
+                <h1>Quadra Manager</h1>
+                <p>Sistema de Gestão</p>
+            </div>
+
+            <div class="login-titulo">
+                <h2>Bem-vindo!</h2>
+                <p>Entre com suas credenciais para continuar.</p>
+            </div>
+
+            <form id="formLogin">
+
+                <div class="campo-login">
+                    <label for="usuario">Usuário</label>
+                    <div class="input-container">
+                        <i class="bi bi-person"></i>
+                        <input type="text" id="usuario"
+                            placeholder="Digite seu usuário" required>
+                    </div>
+                </div>
+
+                <div class="campo-login">
+                    <label for="senha">Senha</label>
+                    <div class="input-container">
+                        <i class="bi bi-lock"></i>
+                        <input type="password" id="senha"
+                            placeholder="Digite sua senha" required>
+
+                        <button type="button" id="mostrarSenha">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="mensagemErro"></p>
+
+                <button type="submit" class="btn-login">
+                    Entrar
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <p class="login-rodape">
+                Quadra Manager &copy; 2026
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="js/login.js"></script>
+</body>
+</html>
