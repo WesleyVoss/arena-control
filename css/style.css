@@ -641,3 +641,40 @@ td {
     background: rgba(255, 255, 255, 0.1);
     color: #ff6b6b;
 }
+
+/* CONTADOR DO PERÍODO DE TESTE */
+.contador-teste {
+    margin: 20px 15px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+}
+
+.contador-teste-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.contador-teste-titulo i {
+    color: #f0b84b;
+    font-size: 16px;
+}
+
+.contador-regressivo {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.contador-teste small {
+    color: #aeb9c8;
+    font-size: 11px;
+}
